@@ -19,11 +19,14 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: dd8216cb32a0a24d949522a6f64a1788
           ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
         run: printf '%s' "$ADMIN_PASSWORD" | npx -y wrangler@4 secret put ADMIN
-      - name: Local diagnostics
+      - name: Remote diagnostics
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: dd8216cb32a0a24d949522a6f64a1788
         run: |
           npm i -g wrangler@4 >/dev/null 2>&1
-          timeout 70 wrangler dev --port 8787 --var ADMIN:diagnostic-password > dev.log 2>&1 &
-          sleep 25
+          timeout 90 wrangler dev --remote --port 8787 --var ADMIN:diagnostic-password > dev.log 2>&1 &
+          sleep 35
           curl -sS -i http://127.0.0.1:8787/ | head -20 || true
           sleep 3
           cat dev.log
