@@ -25,6 +25,6 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: dd8216cb32a0a24d949522a6f64a1788
         run: |
           npm i -g wrangler@4 >/dev/null 2>&1
-          timeout 60 wrangler tail warp-yaml --format pretty > tail.log 2>&1 &
-          for i in $(seq 1 10); do curl -sS -o /dev/null -w '%{http_code}\n' https://warp-yaml.jianshouai.workers.dev/ || true; sleep 4; done
+          timeout 150 wrangler tail warp-yaml --format pretty > tail.log 2>&1 &
+          for i in $(seq 1 30); do curl -sS -o /dev/null -w '%{http_code}\n' https://warp-yaml.jianshouai.workers.dev/ || true; sleep 4; done
           cat tail.log
